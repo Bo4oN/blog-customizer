@@ -34,7 +34,6 @@ export const ArticleParamsForm = ({setState}: FormProps) => {
     const handleClickOutside = (event: MouseEvent) => {
       if (!asideRef.current) return;
   
-      // если по элементу формы не кликнули → закрываем
       if (!asideRef.current.contains(event.target as Node)) {
         setIsOpen(false);
       }
@@ -49,7 +48,9 @@ export const ArticleParamsForm = ({setState}: FormProps) => {
     };
   }, [isOpen]);
 
-	const handleApply = () => {
+	const handleApply = (e: React.FormEvent) => {
+		e.preventDefault();
+		
 		const newArticleState: ArticleStateType = {
       fontColor: selectedFontColors,
 			fontFamilyOption: selectedFont,
@@ -74,7 +75,7 @@ export const ArticleParamsForm = ({setState}: FormProps) => {
 		<>
 			<ArrowButton isOpen={isOpen} onClick={handleClick} />
 			<aside ref={asideRef} className={clsx(styles.container, { [styles.container_open]: isOpen })}>
-				<form className={styles.form}>
+				<form className={styles.form} onSubmit={handleApply}>
 					<Text size={31} weight={800} uppercase={true} align='left'>
             Задайте параметры
 					</Text>
@@ -112,7 +113,7 @@ export const ArticleParamsForm = ({setState}: FormProps) => {
 					/>
 					<div className={styles.bottomContainer}>
 						<Button title='Сбросить' htmlType='reset' type='clear' onClick={handleReset} />
-						<Button title='Применить' htmlType='button' type='apply' onClick={handleApply} />
+						<Button title='Применить' htmlType='submit' type='apply' />
 					</div>
 				</form>
 			</aside>
