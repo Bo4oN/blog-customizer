@@ -24,22 +24,23 @@ export const Option = (props: OptionProps) => {
 	useEnterSubmit({ onChange, option });
 
 	const inputId = `${groupName}_radio_item_with_value__${value}`;
-	const isChecked = value === selected.title;
+	const isChecked = selected.value === value;
 
 	return (
 		<div
 			className={styles.item}
-			key={value}
-			data-checked={isChecked}
+			data-checked={isChecked ? 'true' : 'false'}
 			data-testid={inputId}
 			tabIndex={0}
-			ref={optionRef}>
+			ref={optionRef}
+		>
 			<input
 				className={styles.input}
 				type='radio'
 				name={groupName}
 				id={inputId}
 				value={value}
+				checked={isChecked}
 				onChange={handleChange}
 				tabIndex={-1}
 			/>

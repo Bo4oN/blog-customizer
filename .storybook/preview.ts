@@ -11,7 +11,7 @@ const preview: Preview = {
       },
     },
   },
-  decorators: [StoryDecorator],
+  decorators: [StoryDecorator]
 };
 
 export default preview;
